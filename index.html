@@ -107,7 +107,6 @@
            background: rgba(0,0,0,.6); font-size: clamp(14px, 1.3vw, 24px); opacity: 0; transition: opacity .3s; pointer-events: none; }
   .toast.on { opacity: 1; }
   @media (max-width: 1000px), (max-aspect-ratio: 4/3) {
-    .place { right: auto; left: 3vw; top: calc(3.2vh + 6.2vh + 2.4vw); }
     .quote p { font-size: clamp(18px, 4.4vw, 40px); }
   }
   #stage.hidden-ui .brand, #stage.hidden-ui .place, #stage.hidden-ui .count { opacity: 0; }
@@ -123,7 +122,6 @@
     <div class="plate small"><img src="img/logo-retinher-te-veo-y-ves.png" alt="Retinher · Te Veo y Ves"></div>
     <div>Escuela del Paciente<small>UCAD · Programa Te Veo y Ves</small></div>
   </div>
-  <div class="place hide" id="place"></div>
 
   <div class="quote" id="quote"><div class="mark">“</div><p id="phrase"></p></div>
   <div class="count" id="count"></div>
@@ -162,301 +160,251 @@
 const SLIDES = [
 {
 "src": "fotos/01.jpg",
-"place": "Brigada San Carlos · Marzo",
 "w": 1152,
 "h": 648
 },
 {
 "src": "fotos/02.jpg",
-"place": "Brigada San Carlos · Marzo",
 "w": 1152,
 "h": 648
 },
 {
 "src": "fotos/03.jpg",
-"place": "Brigada San Carlos · Marzo",
 "w": 1152,
 "h": 648
 },
 {
 "src": "fotos/04.jpg",
-"place": "Brigada San Carlos · Marzo",
 "w": 1152,
 "h": 648
 },
 {
 "src": "fotos/05.jpg",
-"place": "Brigada San Carlos · Marzo",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/06.jpg",
-"place": "Brigada San Carlos · Marzo",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/07.jpg",
-"place": "Brigada Planeta Rica · 19 de junio",
 "w": 1288,
 "h": 966
 },
 {
 "src": "fotos/08.jpg",
-"place": "Brigada Planeta Rica · 19 de junio",
 "w": 1288,
 "h": 966
 },
 {
 "src": "fotos/09.jpg",
-"place": "Brigada Planeta Rica · 19 de junio",
 "w": 1288,
 "h": 966
 },
 {
 "src": "fotos/10.jpg",
-"place": "Brigada Planeta Rica · 19 de junio",
 "w": 1600,
 "h": 1200
 },
 {
 "src": "fotos/11.jpg",
-"place": "Brigada Planeta Rica · 19 de junio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/12.jpg",
-"place": "Brigada Planeta Rica · 19 de junio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/13.jpg",
-"place": "Brigada Planeta Rica · 19 de junio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/14.jpg",
-"place": "Brigada Planeta Rica · 19 de junio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/15.jpg",
-"place": "Brigada Planeta Rica · 19 de junio",
 "w": 900,
 "h": 1600
 },
 {
 "src": "fotos/16.jpg",
-"place": "Escuela de Pacientes Tierralta · 25 de junio",
 "w": 900,
 "h": 1600
 },
 {
 "src": "fotos/17.jpg",
-"place": "Escuela de Pacientes Tierralta · 25 de junio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/18.jpg",
-"place": "Escuela de Pacientes Tierralta · 25 de junio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/19.jpg",
-"place": "Escuela de Pacientes Tierralta · 25 de junio",
 "w": 900,
 "h": 1600
 },
 {
 "src": "fotos/20.jpg",
-"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/21.jpg",
-"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/22.jpg",
-"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/23.jpg",
-"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/24.jpg",
-"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/25.jpg",
-"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/26.jpg",
-"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/27.jpg",
-"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/28.jpg",
-"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/29.jpg",
-"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/30.jpg",
-"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/31.jpg",
-"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/32.jpg",
-"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/33.jpg",
-"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/34.jpg",
-"place": "UCAD en tu barrio · Cantaclaro, Montería",
 "w": 1200,
 "h": 1600
 },
 {
 "src": "fotos/35.jpg",
-"place": "UCAD en tu barrio · Cantaclaro, Montería",
 "w": 1600,
 "h": 1200
 },
 {
 "src": "fotos/36.jpg",
-"place": "UCAD en tu barrio · Cantaclaro, Montería",
 "w": 1200,
 "h": 1600
 },
 {
 "src": "fotos/37.jpg",
-"place": "Brigada Canalete · 28 de julio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/38.jpg",
-"place": "Brigada Canalete · 28 de julio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/39.jpg",
-"place": "Brigada Canalete · 28 de julio",
 "w": 900,
 "h": 1600
 },
 {
 "src": "fotos/40.jpg",
-"place": "Brigada Canalete · 28 de julio",
 "w": 900,
 "h": 1600
 },
 {
 "src": "fotos/41.jpg",
-"place": "Brigada Canalete · 28 de julio",
 "w": 900,
 "h": 1600
 },
 {
 "src": "fotos/42.jpg",
-"place": "Brigada Canalete · 28 de julio",
 "w": 900,
 "h": 1600
 },
 {
 "src": "fotos/43.jpg",
-"place": "Brigada Canalete · 28 de julio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/44.jpg",
-"place": "Brigada Canalete · 28 de julio",
 "w": 900,
 "h": 1600
 },
 {
 "src": "fotos/45.jpg",
-"place": "Brigada Canalete · 28 de julio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/46.jpg",
-"place": "Brigada Canalete · 28 de julio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/47.jpg",
-"place": "Brigada Canalete · 28 de julio",
 "w": 900,
 "h": 1600
 },
 {
 "src": "fotos/48.jpg",
-"place": "Brigada Canalete · 28 de julio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/49.jpg",
-"place": "Brigada Canalete · 28 de julio",
 "w": 1600,
 "h": 900
 },
 {
 "src": "fotos/50.jpg",
-"place": "Brigada Canalete · 28 de julio",
 "w": 1600,
 "h": 900
 }
@@ -535,11 +483,6 @@ function showPhoto(i) {
   kb.style.transform = `scale(${s1}) translate(${dx}%, ${dy}%)`;
   L.classList.add("on"); back.classList.remove("on");
 
-  const place = $("place");
-  if (place.textContent !== s.place) {
-    place.classList.add("hide");
-    setTimeout(() => { place.textContent = s.place; place.classList.remove("hide"); }, 700);
-  }
   setPhrase(PHRASES[i % PHRASES.length]);
   $("count").textContent = `${String(i + 1).padStart(2, "0")} / ${N}`;
   preload(i + 1);
@@ -553,7 +496,7 @@ function go(n) {
   $("intro").classList.toggle("on", idx === -1);
   $("outro").classList.toggle("on", idx === N);
   if (idx >= 0 && idx < N) showPhoto(idx);
-  else { $("quote").classList.remove("show"); $("place").classList.add("hide"); $("count").textContent = ""; }
+  else { $("quote").classList.remove("show"); $("count").textContent = ""; }
   slideDur = (idx >= 0 && idx < N) ? PHOTO_MS : CARD_MS;
   remaining = slideDur;
   if (!paused) schedule();
