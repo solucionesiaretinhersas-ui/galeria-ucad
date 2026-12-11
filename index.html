@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escuela del Paciente · UCAD · Te Veo y Ves</title>
+<meta name="description" content="Galería de la Escuela del Paciente · UCAD · Programa Te Veo y Ves. Memorias 2026.">
+<meta property="og:title" content="Escuela del Paciente · UCAD · Te Veo y Ves">
+<meta property="og:description" content="Memorias 2026 · Aprendemos juntos a cuidar la visión">
+<meta name="theme-color" content="#07182b">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #07182b;
+    --teal: #36d1c4;
+    --orange: #ffa24c;
+    --cream: #fff8ee;
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Outfit", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--navy); color: var(--cream); font-family: var(--sans); }
+  body.idle { cursor: none; }
+
+  /* ---------- photo stage ---------- */
+  .layer { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
+  .layer.on { opacity: 1; }
+  .layer .bg { position: absolute; inset: -6%; background-size: cover; background-position: center;
+               filter: blur(38px) saturate(1.25) brightness(.45); transform: scale(1.1); }
+  .layer .kb { position: absolute; inset: 0; will-change: transform; transition-property: transform; transition-timing-function: linear; }
+  .layer .kb img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 60px rgba(0,0,0,.55)); }
+
+  .shade { position: absolute; inset: 0; pointer-events: none;
+           background: linear-gradient(to top, rgba(4,14,28,.92) 0%, rgba(4,14,28,.55) 26%, rgba(4,14,28,0) 50%),
+                       linear-gradient(to bottom, rgba(4,14,28,.6) 0%, rgba(4,14,28,0) 16%); }
+
+  /* ---------- chrome ---------- */
+  .brand { position: absolute; top: 3.2vh; left: 3vw; display: flex; align-items: center; gap: 1vw;
+           font-size: clamp(13px, 1.15vw, 22px); letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+  .plate { background: rgba(255,255,255,.96); border-radius: 1.1vw; padding: 1.2vw 2.2vw; box-shadow: 0 18px 50px rgba(0,0,0,.35); display: inline-block; }
+  .plate img { display: block; height: 9vh; width: auto; }
+  .plate.small { border-radius: .6vw; padding: .45vw .9vw; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+  .plate.small img { height: 6.2vh; }
+  .card .plate { margin: 0 auto 4.5vh; }
+  .card .plate img { height: 14vh; }
+  .brand small { display: block; font-weight: 300; letter-spacing: .1em; opacity: .75; font-size: .82em; text-transform: none; }
+  .place { position: absolute; top: 3.4vh; right: 3vw; padding: .55em 1.2em; border-radius: 999px;
+           background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(8px);
+           font-size: clamp(12px, 1vw, 20px); letter-spacing: .04em; display: flex; align-items: center; gap: .6em;
+           transition: opacity .8s ease, transform .8s ease; }
+  .place::before { content: ""; width: .55em; height: .55em; border-radius: 50%; background: var(--orange);
+                   box-shadow: 0 0 0 .25em rgba(255,162,76,.25); }
+  .place.hide { opacity: 0; transform: translateY(-10px); }
+
+  .quote { position: absolute; left: 7vw; right: 7vw; bottom: 9vh; text-align: center; }
+  .quote .mark { font-family: var(--serif); color: var(--orange); font-size: 7vw; line-height: .4; height: 3.2vw;
+                 opacity: 0; transform: scale(.6); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.9,.3,1.3); }
+  .quote.show .mark { opacity: 1; transform: none; }
+  .quote p { font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 2.75vw, 64px); line-height: 1.28;
+             text-shadow: 0 3px 24px rgba(0,0,0,.6); text-wrap: balance; }
+  .quote p span { display: inline-block; opacity: 0; transform: translateY(.45em); filter: blur(6px);
+                  transition: opacity .7s ease, transform .7s ease, filter .7s ease; }
+  .quote.show p span { opacity: 1; transform: none; filter: none; }
+  .quote p em { font-style: italic; color: var(--teal); }
+  .quote.out p span, .quote.out .mark { opacity: 0; transition-delay: 0s !important; transition-duration: .6s; }
+
+  .count { position: absolute; bottom: 3vh; right: 3vw; font-size: clamp(11px, .85vw, 16px); letter-spacing: .2em; opacity: .55; }
+  .progress { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: rgba(255,255,255,.08); }
+  .progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--teal), var(--orange)); }
+
+  /* ---------- title cards ---------- */
+  .card { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; opacity: 0;
+          transition: opacity 1.4s ease; pointer-events: none;
+          background: radial-gradient(ellipse at 30% 20%, #134a63 0%, transparent 55%),
+                      radial-gradient(ellipse at 80% 90%, #4b2a1c 0%, transparent 50%), var(--navy); }
+  .card.on { opacity: 1; pointer-events: auto; }
+  .card .inner > * { opacity: 0; transform: translateY(24px); transition: opacity 1.1s ease, transform 1.1s ease; }
+  .card.on .inner > * { opacity: 1; transform: none; }
+  .card.on .inner > *:nth-child(2) { transition-delay: .35s; }
+  .card.on .inner > *:nth-child(3) { transition-delay: .7s; }
+  .card.on .inner > *:nth-child(4) { transition-delay: 1.05s; }
+  .card.on .inner > *:nth-child(5) { transition-delay: 1.4s; }
+  .card .eye { width: 12vw; min-width: 120px; margin: 0 auto 3vh; }
+  .card h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(40px, 6.4vw, 150px); line-height: 1; letter-spacing: -.01em; }
+  .card h1 em { font-style: italic; font-weight: 400; color: var(--teal); }
+  .card h2 { margin-top: 2.4vh; font-weight: 300; font-size: clamp(16px, 1.9vw, 40px); letter-spacing: .18em; text-transform: uppercase; }
+  .card h2 b { color: var(--orange); font-weight: 600; }
+  .card .tag { margin-top: 4vh; display: inline-block; font-size: clamp(12px, 1vw, 20px); letter-spacing: .3em; text-transform: uppercase;
+               padding: .7em 1.6em; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; opacity: .8; }
+  .start-btn { margin-top: 5vh; font: 600 clamp(16px, 1.4vw, 28px) var(--sans); color: var(--navy); background: var(--cream);
+               border: 0; border-radius: 999px; padding: 1em 2.4em; cursor: pointer; letter-spacing: .05em;
+               box-shadow: 0 0 0 0 rgba(54,209,196,.6); animation: pulse 2.4s infinite; }
+  .start-btn:hover { background: var(--teal); }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 26px rgba(54,209,196,0); } 100% { box-shadow: 0 0 0 0 rgba(54,209,196,0); } }
+  .hint { margin-top: 3vh; font-size: clamp(11px, .85vw, 16px); opacity: .55; letter-spacing: .06em; }
+  .hint kbd { font-family: var(--sans); border: 1px solid rgba(255,255,255,.35); border-radius: 4px; padding: 0 .4em; }
+
+  /* animated eye */
+  .eye .iris { transform-origin: 60px 40px; animation: look 9s ease-in-out infinite; }
+  .eye .lid { transform-origin: 60px 40px; animation: blink 6s infinite; }
+  @keyframes look { 0%,100% { transform: translateX(0); } 30% { transform: translateX(-9px); } 60% { transform: translateX(9px); } }
+  @keyframes blink { 0%,46%,54%,100% { transform: scaleY(1); } 50% { transform: scaleY(.08); } }
+
+  .toast { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); padding: .8em 1.6em; border-radius: 14px;
+           background: rgba(0,0,0,.6); font-size: clamp(14px, 1.3vw, 24px); opacity: 0; transition: opacity .3s; pointer-events: none; }
+  .toast.on { opacity: 1; }
+  @media (max-width: 1000px), (max-aspect-ratio: 4/3) {
+    .place { right: auto; left: 3vw; top: calc(3.2vh + 6.2vh + 2.4vw); }
+    .quote p { font-size: clamp(18px, 4.4vw, 40px); }
+  }
+  #stage.hidden-ui .brand, #stage.hidden-ui .place, #stage.hidden-ui .count { opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="layer" id="L0"><div class="bg"></div><div class="kb"><img alt=""></div></div>
+  <div class="layer" id="L1"><div class="bg"></div><div class="kb"><img alt=""></div></div>
+  <div class="shade"></div>
+
+  <div class="brand">
+    <div class="plate small"><img src="img/logo-retinher-te-veo-y-ves.png" alt="Retinher · Te Veo y Ves"></div>
+    <div>Escuela del Paciente<small>UCAD · Programa Te Veo y Ves</small></div>
+  </div>
+  <div class="place hide" id="place"></div>
+
+  <div class="quote" id="quote"><div class="mark">“</div><p id="phrase"></p></div>
+  <div class="count" id="count"></div>
+  <div class="progress"><i id="bar"></i></div>
+
+  <!-- intro / start card -->
+  <section class="card on" id="intro">
+    <div class="inner">
+      <div class="plate"><img src="img/logo-retinher-te-veo-y-ves.png" alt="Retinher · Te Veo y Ves"></div>
+      <h1>Escuela del <em>Paciente</em></h1>
+      <h2><b>UCAD</b> · Programa Te Veo y Ves</h2>
+      <div class="tag">Memorias 2026 · Aprendemos juntos a cuidar la visión</div>
+      <div id="startWrap">
+        <button class="start-btn" id="startBtn">▶ Iniciar proyección</button>
+        <p class="hint"><kbd>Espacio</kbd> pausa · <kbd>←</kbd> <kbd>→</kbd> navegar · <kbd>M</kbd> música · <kbd>F</kbd> pantalla completa · <kbd>H</kbd> ocultar textos</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- closing card -->
+  <section class="card" id="outro">
+    <div class="inner">
+      <div class="plate"><img src="img/logo-retinher-te-veo-y-ves.png" alt="Retinher · Te Veo y Ves"></div>
+      <h1>¡Sigamos avanzando <em>juntos!</em></h1>
+      <h2>Gracias a cada paciente, familia y equipo de salud</h2>
+      <div class="tag">Escuela del Paciente · UCAD · Te Veo y Ves</div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<audio id="extMusic" src="musica.mp3" loop preload="auto"></audio>
+
+<script>
+const SLIDES = [
+{
+"src": "fotos/01.jpg",
+"place": "Brigada San Carlos · Marzo",
+"w": 1152,
+"h": 648
+},
+{
+"src": "fotos/02.jpg",
+"place": "Brigada San Carlos · Marzo",
+"w": 1152,
+"h": 648
+},
+{
+"src": "fotos/03.jpg",
+"place": "Brigada San Carlos · Marzo",
+"w": 1152,
+"h": 648
+},
+{
+"src": "fotos/04.jpg",
+"place": "Brigada San Carlos · Marzo",
+"w": 1152,
+"h": 648
+},
+{
+"src": "fotos/05.jpg",
+"place": "Brigada San Carlos · Marzo",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/06.jpg",
+"place": "Brigada San Carlos · Marzo",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/07.jpg",
+"place": "Brigada Planeta Rica · 19 de junio",
+"w": 1288,
+"h": 966
+},
+{
+"src": "fotos/08.jpg",
+"place": "Brigada Planeta Rica · 19 de junio",
+"w": 1288,
+"h": 966
+},
+{
+"src": "fotos/09.jpg",
+"place": "Brigada Planeta Rica · 19 de junio",
+"w": 1288,
+"h": 966
+},
+{
+"src": "fotos/10.jpg",
+"place": "Brigada Planeta Rica · 19 de junio",
+"w": 1600,
+"h": 1200
+},
+{
+"src": "fotos/11.jpg",
+"place": "Brigada Planeta Rica · 19 de junio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/12.jpg",
+"place": "Brigada Planeta Rica · 19 de junio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/13.jpg",
+"place": "Brigada Planeta Rica · 19 de junio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/14.jpg",
+"place": "Brigada Planeta Rica · 19 de junio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/15.jpg",
+"place": "Brigada Planeta Rica · 19 de junio",
+"w": 900,
+"h": 1600
+},
+{
+"src": "fotos/16.jpg",
+"place": "Escuela de Pacientes Tierralta · 25 de junio",
+"w": 900,
+"h": 1600
+},
+{
+"src": "fotos/17.jpg",
+"place": "Escuela de Pacientes Tierralta · 25 de junio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/18.jpg",
+"place": "Escuela de Pacientes Tierralta · 25 de junio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/19.jpg",
+"place": "Escuela de Pacientes Tierralta · 25 de junio",
+"w": 900,
+"h": 1600
+},
+{
+"src": "fotos/20.jpg",
+"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/21.jpg",
+"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/22.jpg",
+"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/23.jpg",
+"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/24.jpg",
+"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/25.jpg",
+"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/26.jpg",
+"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/27.jpg",
+"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/28.jpg",
+"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/29.jpg",
+"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/30.jpg",
+"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/31.jpg",
+"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/32.jpg",
+"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/33.jpg",
+"place": "Brigada de control y nuevos · Tierralta · 23 de julio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/34.jpg",
+"place": "UCAD en tu barrio · Cantaclaro, Montería",
+"w": 1200,
+"h": 1600
+},
+{
+"src": "fotos/35.jpg",
+"place": "UCAD en tu barrio · Cantaclaro, Montería",
+"w": 1600,
+"h": 1200
+},
+{
+"src": "fotos/36.jpg",
+"place": "UCAD en tu barrio · Cantaclaro, Montería",
+"w": 1200,
+"h": 1600
+},
+{
+"src": "fotos/37.jpg",
+"place": "Brigada Canalete · 28 de julio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/38.jpg",
+"place": "Brigada Canalete · 28 de julio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/39.jpg",
+"place": "Brigada Canalete · 28 de julio",
+"w": 900,
+"h": 1600
+},
+{
+"src": "fotos/40.jpg",
+"place": "Brigada Canalete · 28 de julio",
+"w": 900,
+"h": 1600
+},
+{
+"src": "fotos/41.jpg",
+"place": "Brigada Canalete · 28 de julio",
+"w": 900,
+"h": 1600
+},
+{
+"src": "fotos/42.jpg",
+"place": "Brigada Canalete · 28 de julio",
+"w": 900,
+"h": 1600
+},
+{
+"src": "fotos/43.jpg",
+"place": "Brigada Canalete · 28 de julio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/44.jpg",
+"place": "Brigada Canalete · 28 de julio",
+"w": 900,
+"h": 1600
+},
+{
+"src": "fotos/45.jpg",
+"place": "Brigada Canalete · 28 de julio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/46.jpg",
+"place": "Brigada Canalete · 28 de julio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/47.jpg",
+"place": "Brigada Canalete · 28 de julio",
+"w": 900,
+"h": 1600
+},
+{
+"src": "fotos/48.jpg",
+"place": "Brigada Canalete · 28 de julio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/49.jpg",
+"place": "Brigada Canalete · 28 de julio",
+"w": 1600,
+"h": 900
+},
+{
+"src": "fotos/50.jpg",
+"place": "Brigada Canalete · 28 de julio",
+"w": 1600,
+"h": 900
+}
+];
+
+const PHRASES = [
+  "Cuidar tu visión es cuidar tu vida. Cada pequeño paso hoy protege el mañana de tus ojos.",
+  "En la Escuela del Paciente aprendemos juntos que el conocimiento también protege la vista.",
+  "Tu mirada importa. Con control, apoyo y constancia es posible vivir mejor cada día.",
+  "No estás solo en este camino. Compartir experiencias nos da fuerza para seguir cuidándonos.",
+  "Cada control médico es un acto de amor propio y de respeto por tu bienestar.",
+  "Hoy aprendemos, mañana prevenimos. La información es una herramienta poderosa para tu salud visual.",
+  "Mirar hacia el futuro con confianza empieza por atender tu salud hoy.",
+  "La constancia suma. Pequeñas decisiones diarias cuidan tu glucosa y protegen tus ojos.",
+  "Juntos transformamos el miedo en acción a través del aprendizaje y el acompañamiento.",
+  "Tu bienestar visual merece atención constante. Cuidarte es avanzar con seguridad.",
+  "Controlar la glucosa y la presión es una de las mejores formas de cuidar la retina.",
+  "La prevención empieza antes de los síntomas. Revisar tus ojos a tiempo marca la diferencia.",
+  "Cada hábito saludable cuenta: buena alimentación, movimiento y seguimiento médico van de la mano.",
+  "Entender tu diagnóstico te da poder para tomar mejores decisiones todos los días.",
+  "El cuidado de la diabetes también se ve en tus ojos. Mantente atento a tus controles.",
+  "Aprender a leer las señales de tu cuerpo es clave para proteger tu salud integral.",
+  "El seguimiento periódico es parte del tratamiento. No dejes pasar tu revisión visual.",
+  "Cuidar tu salud metabólica es proteger tu visión a corto y largo plazo.",
+  "La educación en salud acerca soluciones. Preguntar y aprender siempre suma.",
+  "Un buen control hoy es tranquilidad para tu vista en el futuro.",
+  "En esta comunidad aprendemos a cuidarnos con respeto, empatía y compromiso.",
+  "Seguir las indicaciones de tu equipo de salud fortalece el cuidado de tu visión.",
+  "El autocuidado diario es un hábito que se construye paso a paso, sin prisa pero sin pausa.",
+  "Compartir lo que sabemos ayuda a otros a cuidar mejor su salud y su vista.",
+  "Escuchar, aprender y acompañar: así crece nuestra Escuela del Paciente.",
+  "Tu compromiso con tu tratamiento es el motor de tu bienestar diario.",
+  "Cuidar los ojos es cuidar la autonomía y la calidad de vida de cada persona.",
+  "Cada encuentro es una oportunidad para resolver dudas y fortalecer el autocuidado.",
+  "El apoyo de la familia y del equipo de salud hace más llevadero el cuidado diario.",
+  "Cuidar tu visión es un compromiso de todos los días. ¡Sigamos avanzando juntos!"
+];
+// words highlighted in teal italics
+const HIGHLIGHT = /^(visión|vida|vista|mirada|juntos|juntos!|solo|amor|prevenimos|futuro|constancia|acción|retina|prevención|poder|ojos|ojos\.|cuerpo|soluciones|tranquilidad|comunidad|paso|compartir|crece|motor|autonomía|encuentro|familia)[.,:!]?$/i;
+
+const PHOTO_MS = 8000, CARD_MS = 9000;
+const $ = id => document.getElementById(id);
+const layers = [$("L0"), $("L1")];
+let front = 0, idx = -1, timer = null, paused = false, slideStart = 0, slideDur = 0, remaining = 0;
+// timeline: -1 = intro, 0..N-1 photos, N = outro
+const N = SLIDES.length;
+
+function preload(i) { if (i >= 0 && i < N) { const im = new Image(); im.src = SLIDES[i].src; } }
+
+function setPhrase(text) {
+  const q = $("quote"), p = $("phrase");
+  q.classList.remove("show"); q.classList.add("out");
+  setTimeout(() => {
+    p.innerHTML = text.split(" ").map((w, k) =>
+      `<span style="transition-delay:${(0.25 + k * 0.06).toFixed(2)}s">${HIGHLIGHT.test(w) ? `<em>${w}</em>` : w}</span>`).join(" ");
+    q.classList.remove("out");
+    requestAnimationFrame(() => requestAnimationFrame(() => q.classList.add("show")));
+  }, 650);
+}
+
+function showPhoto(i) {
+  const s = SLIDES[i];
+  front ^= 1;
+  const L = layers[front], back = layers[front ^ 1];
+  L.querySelector(".bg").style.backgroundImage = `url(${s.src})`;
+  L.querySelector("img").src = s.src;
+  const kb = L.querySelector(".kb");
+  // Ken Burns: random zoom in/out with gentle pan
+  const a = 1 + Math.random() * 0.04, b = 1.1 + Math.random() * 0.06;
+  const [s0, s1] = Math.random() < .5 ? [a, b] : [b, a];
+  const dx = (Math.random() - .5) * 4, dy = (Math.random() - .5) * 3;
+  kb.style.transitionDuration = "0s";
+  kb.style.transform = `scale(${s0}) translate(${-dx}%, ${-dy}%)`;
+  void kb.offsetWidth;
+  kb.style.transitionDuration = (PHOTO_MS + 2500) + "ms";
+  kb.style.transform = `scale(${s1}) translate(${dx}%, ${dy}%)`;
+  L.classList.add("on"); back.classList.remove("on");
+
+  const place = $("place");
+  if (place.textContent !== s.place) {
+    place.classList.add("hide");
+    setTimeout(() => { place.textContent = s.place; place.classList.remove("hide"); }, 700);
+  }
+  setPhrase(PHRASES[i % PHRASES.length]);
+  $("count").textContent = `${String(i + 1).padStart(2, "0")} / ${N}`;
+  preload(i + 1);
+}
+
+function go(n) {
+  clearTimeout(timer);
+  idx = n;
+  if (idx > N) idx = -1;
+  if (idx < -1) idx = N;
+  $("intro").classList.toggle("on", idx === -1);
+  $("outro").classList.toggle("on", idx === N);
+  if (idx >= 0 && idx < N) showPhoto(idx);
+  else { $("quote").classList.remove("show"); $("place").classList.add("hide"); $("count").textContent = ""; }
+  slideDur = (idx >= 0 && idx < N) ? PHOTO_MS : CARD_MS;
+  remaining = slideDur;
+  if (!paused) schedule();
+}
+function schedule() { slideStart = performance.now(); clearTimeout(timer); timer = setTimeout(() => go(idx + 1), remaining); }
+
+function tickBar() {
+  const total = N + 2, pos = idx + 1;
+  const frac = paused ? (slideDur - remaining) / slideDur : Math.min(1, (slideDur - remaining + performance.now() - slideStart) / slideDur);
+  $("bar").style.width = ((pos + frac) / total * 100) + "%";
+  requestAnimationFrame(tickBar);
+}
+
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 1300); }
+
+function togglePause() {
+  paused = !paused;
+  if (paused) { clearTimeout(timer); remaining -= performance.now() - slideStart; toast("❚❚ Pausa"); }
+  else { schedule(); toast("▶ Reproduciendo"); }
+}
+
+/* ================= Música generativa (Web Audio) ================= */
+const Music = (() => {
+  let ctx, master, reverb, delay, on = false, nextTime = 0, step = 0, loopId, ext = $("extMusic"), usingExt = false;
+  const BPM = 74, EIGHTH = 60 / BPM / 2;
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+  // D major journey: Dmaj9 – Bm9 – Gmaj9 – A6sus  (warm, hopeful)
+  const CHORDS = [
+    { root: 38, pad: [50, 54, 57, 61, 64], arp: [62, 66, 69, 73, 76] },
+    { root: 35, pad: [47, 50, 54, 57, 61], arp: [59, 62, 66, 69, 73] },
+    { root: 31, pad: [43, 47, 50, 54, 57], arp: [62, 66, 67, 71, 74] },
+    { root: 33, pad: [45, 50, 52, 54, 59], arp: [61, 64, 66, 69, 71] },
+  ];
+  const PENTA = [74, 76, 78, 81, 83, 86, 88];
+  let melodyPos = 3;
+
+  function impulse(sec, decay) {
+    const len = ctx.sampleRate * sec, buf = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay); }
+    return buf;
+  }
+  function init() {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0;
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
+    master.connect(comp).connect(ctx.destination);
+    reverb = ctx.createConvolver(); reverb.buffer = impulse(4.5, 2.6);
+    const rvGain = ctx.createGain(); rvGain.gain.value = .55; reverb.connect(rvGain).connect(master);
+    delay = ctx.createDelay(2); delay.delayTime.value = EIGHTH * 3;
+    const fb = ctx.createGain(); fb.gain.value = .38; const dlp = ctx.createBiquadFilter(); dlp.frequency.value = 2600;
+    delay.connect(dlp).connect(fb).connect(delay); dlp.connect(reverb); dlp.connect(master);
+  }
+  function out(node, dry, wet, echo = 0) {
+    const g1 = ctx.createGain(); g1.gain.value = dry; node.connect(g1).connect(master);
+    const g2 = ctx.createGain(); g2.gain.value = wet; node.connect(g2).connect(reverb);
+    if (echo) { const g3 = ctx.createGain(); g3.gain.value = echo; node.connect(g3).connect(delay); }
+  }
+  function pad(notes, t, dur) {
+    notes.forEach((m, k) => {
+      const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = .7;
+      lp.frequency.setValueAtTime(500, t); lp.frequency.linearRampToValueAtTime(1300, t + dur * .5); lp.frequency.linearRampToValueAtTime(600, t + dur + 2);
+      const g = ctx.createGain(); g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(.045, t + 2.2); g.gain.setValueAtTime(.045, t + dur - .2); g.gain.linearRampToValueAtTime(0, t + dur + 2.5);
+      [-7, 7].forEach(cents => {
+        const o = ctx.createOscillator(); o.type = k % 2 ? "triangle" : "sawtooth";
+        o.frequency.value = mtof(m); o.detune.value = cents;
+        o.connect(lp); o.start(t); o.stop(t + dur + 2.6);
+      });
+      lp.connect(g); out(g, .5, .9);
+    });
+  }
+  function bass(m, t, dur) {
+    const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = mtof(m);
+    const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .6);
+    g.gain.setValueAtTime(.16, t + dur - .5); g.gain.linearRampToValueAtTime(0, t + dur + .4);
+    o.connect(g); out(g, 1, .15); o.start(t); o.stop(t + dur + .5);
+  }
+  function bell(m, t, vel, len = 2.4) {
+    const f = mtof(m), g = ctx.createGain();
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel, t + .008); g.gain.exponentialRampToValueAtTime(.0008, t + len);
+    [[1, "sine", 1], [2, "sine", .35], [3.01, "triangle", .12]].forEach(([mult, type, amp]) => {
+      const o = ctx.createOscillator(); o.type = type; o.frequency.value = f * mult;
+      const og = ctx.createGain(); og.gain.value = amp; o.connect(og).connect(g); o.start(t); o.stop(t + len + .1);
+    });
+    out(g, .55, .6, .5);
+  }
+  function kick(t, v = .22) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(42, t + .25);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + .45);
+    o.connect(g); out(g, 1, .1); o.start(t); o.stop(t + .5);
+  }
+  function shaker(t, v) {
+    const len = .06 * ctx.sampleRate, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const s = ctx.createBufferSource(); s.buffer = buf;
+    const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 7000;
+    const g = ctx.createGain(); g.gain.value = v; s.connect(hp).connect(g); out(g, .8, .3); s.start(t);
+  }
+  // 16 eighths per chord (2 bars of 4/4)
+  const ARP = [0, 2, 1, 3, 4, 3, 2, 1, 0, 2, 4, 3, 1, 2, 3, 4];
+  function schedule() {
+    while (nextTime < ctx.currentTime + .4) {
+      const t = nextTime, cycle = Math.floor(step / 16), s = step % 16, ch = CHORDS[cycle % 4];
+      const section = Math.floor(cycle / 4) % 4; // 0 calm, 1 build, 2 full, 3 breathe
+      if (s === 0) { pad(ch.pad, t, EIGHTH * 16); bass(ch.root, t, EIGHTH * 16); }
+      // arpeggio (sparser in calm sections)
+      const arpP = [.55, .8, .95, .5][section];
+      if (Math.random() < arpP) bell(ch.arp[ARP[s]], t, .05 + (s % 4 === 0 ? .03 : 0), 1.8);
+      // melody on top
+      if (section > 0 && (s % 4 === 0 || (section === 2 && s % 2 === 0)) && Math.random() < .6) {
+        melodyPos = Math.max(0, Math.min(PENTA.length - 1, melodyPos + [-2, -1, -1, 1, 1, 2, 0][Math.floor(Math.random() * 7)]));
+        bell(PENTA[melodyPos], t + (Math.random() < .3 ? EIGHTH / 2 : 0), .075, 3.2);
+      }
+      // gentle pulse
+      if (section >= 1 && section <= 2 && s % 8 === 0) kick(t, section === 2 ? .24 : .15);
+      if (section === 2 && s % 2 === 1) shaker(t, s % 4 === 3 ? .05 : .03);
+      nextTime += EIGHTH; step++;
+    }
+  }
+  function startGen() {
+    if (!ctx) init();
+    ctx.resume();
+    nextTime = ctx.currentTime + .1;
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
+    master.gain.linearRampToValueAtTime(.85, ctx.currentTime + 4);
+    loopId = setInterval(schedule, 100); schedule();
+  }
+  function stopGen() {
+    if (!ctx) return;
+    clearInterval(loopId);
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
+    master.gain.linearRampToValueAtTime(0, ctx.currentTime + 1.2);
+  }
+  return {
+    async start() {
+      on = true;
+      // If a "musica.mp3" file sits next to this page, it is used instead of the generated music.
+      try { ext.volume = .8; await ext.play(); usingExt = true; }
+      catch (e) { usingExt = false; startGen(); }
+    },
+    toggle() {
+      on = !on;
+      if (usingExt) on ? ext.play() : ext.pause();
+      else on ? startGen() : stopGen();
+      toast(on ? "♪ Música activada" : "Música en silencio");
+    }
+  };
+})();
+
+/* ================= Controles ================= */
+function fullscreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+  else document.exitFullscreen?.();
+}
+$("startBtn").addEventListener("click", () => {
+  fullscreen();
+  Music.start();
+  $("startWrap").style.display = "none";
+  go(-1);
+  requestAnimationFrame(tickBar);
+});
+document.addEventListener("keydown", e => {
+  if ($("startWrap").style.display !== "none") { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("startBtn").click(); } return; }
+  if (e.key === " ") { e.preventDefault(); togglePause(); }
+  else if (e.key === "ArrowRight" || e.key === "PageDown") go(idx + 1);
+  else if (e.key === "ArrowLeft" || e.key === "PageUp") go(idx - 1);
+  else if (e.key.toLowerCase() === "m") Music.toggle();
+  else if (e.key.toLowerCase() === "f") fullscreen();
+  else if (e.key.toLowerCase() === "h") $("stage").classList.toggle("hidden-ui");
+});
+let idleT; document.addEventListener("mousemove", () => { document.body.classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(() => document.body.classList.add("idle"), 2500); });
+preload(0);
+</script>
+</body>
+</html>
